@@ -1,0 +1,32 @@
+# Pre-commit hooks — run automatically on `git commit`.
+# Install with: pre-commit install
+# Run manually:  pre-commit run --all-files
+#
+# This config matches the [tool.ruff] and [tool.pyright] sections in
+# pyproject.toml, so the hook is just enforcing what's already configured.
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.7
+    hooks:
+      # 1. Lint with auto-fix for safe rules.
+      - id: ruff
+        args: [--fix]
+      # 2. Format (replaces black).
+      - id: ruff-format
+
+  - repo: https://github.com/RobertCraigie/pyright-python
+    rev: v1.1.378
+    hooks:
+      - id: pyright
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: check-merge-conflict
+      - id: debug-statements

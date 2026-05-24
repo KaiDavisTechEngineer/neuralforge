@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install (editable)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m pip install -e .",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Run all tests",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m pytest -q",
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Train spiral MLP",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} examples/mlp_spiral.py",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Train tiny transformer",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} examples/tiny_transformer.py",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}
